@@ -3,7 +3,8 @@
 
   config = lib.mkIf config.kappeh.security.keepassxc.enable {
     home.persistence."/persist".directories = [
-      ".cache/keepassxc/"
+      # ".cache/keepassxc/"
+      ".local/state/keepassxc"
     ];
 
     programs.keepassxc = {
@@ -19,8 +20,13 @@
         };
         PasswordGenerator.Length = 64;
         SSHAgent.Enabled = true;
-        Security.LockDatabaseIdle = false;
+        FdoSecrets.Enabled = true; # Secret Service
+        Security = {
+          LockDatabaseIdle = false;
+          IconDownloadFallback = true;
+        };
       };
     };
   };
 }
+
