@@ -36,7 +36,7 @@
         disable-history = true;
         kb-primary-paste = "Control+V,Shift+Insert";
         kb-secondary-paste = "Control+v,Insert";
-        terminal = "${pkgs.alacritty}/bin/alacritty";
+        terminal = "${pkgs.ghostty}/bin/ghostty";
       };
 
       theme = let inherit (config.lib.formats.rasi) mkLiteral; in {

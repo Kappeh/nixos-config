@@ -151,6 +151,7 @@
           shell = with shell; {
             terminals = with terminals; {
               alacritty.enable = alacritty.enable;
+              ghostty.enable = ghostty.enable;
               kitty.enable = kitty.enable;
             };
             bat.enable = bat.enable;

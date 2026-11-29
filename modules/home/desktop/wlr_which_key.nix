@@ -223,7 +223,7 @@
             {
               key = "b";
               desc = "Bluetui";
-              cmd = "alacritty -e bluetui";
+              cmd = "ghostty -e bluetui";
             }
             {
               key = "d";
@@ -280,17 +280,17 @@
             {
               key = "t";
               desc = "Btop";
-              cmd = "alacritty -e btop";
+              cmd = "ghostty -e btop";
             }
             {
               key = "v";
               desc = "Pulsemixer";
-              cmd = "alacritty -e pulsemixer";
+              cmd = "ghostty -e pulsemixer";
             }
             {
               key = "y";
               desc = "Yazi";
-              cmd = "alacritty -e yazi";
+              cmd = "ghostty -e yazi";
             }
           ];
         }
@@ -301,32 +301,32 @@
             {
               key = "b";
               desc = "bellum.home.kappeh.org";
-              cmd = "alacritty -e ssh root@bellum.home.kappeh.org";
+              cmd = "ghostty -e ssh root@bellum.home.kappeh.org";
             }
             {
               key = "e";
               desc = "linebeck.home.kappeh.org";
-              cmd = "alacritty -e ssh linebeck.home.kappeh.org";
+              cmd = "ghostty -e ssh linebeck.home.kappeh.org";
             }
             {
               key = "h";
               desc = "hipi.home.kappeh.org";
-              cmd = "alacritty -e ssh hipi.home.kappeh.org";
+              cmd = "ghostty -e ssh hipi.home.kappeh.org";
             }
             {
               key = "l";
               desc = "leaf.home.kappeh.org";
-              cmd = "alacritty -e ssh leaf.home.kappeh.org";
+              cmd = "ghostty -e ssh leaf.home.kappeh.org";
             }
             {
               key = "o";
               desc = "omv.home.kappeh.org";
-              cmd = "alacritty -e ssh omv.home.kappeh.org";
+              cmd = "ghostty -e ssh omv.home.kappeh.org";
             }
             {
               key = "p";
               desc = "pbs.home.kappeh.org";
-              cmd = "alacritty -e ssh root@pbs.home.kappeh.org";
+              cmd = "ghostty -e ssh root@pbs.home.kappeh.org";
             }
           ];
         }

@@ -20,7 +20,7 @@
         "environment.lua" = { content = ./environment.lua; autoLoad = true; };
         "input.lua" = { content = ./input.lua; autoLoad = true; };
         "commands.lua" = let
-          alacritty = "${pkgs.alacritty}/bin/alacritty";
+          ghostty = "${pkgs.ghostty}/bin/ghostty";
           pcmanfm = "${pkgs.pcmanfm}/bin/pcmanfm";
           rofi = lib.getExe config.programs.rofi.finalPackage;
           wlr_which_key = "${pkgs.wlr-which-key}/bin/wlr-which-key";
@@ -34,18 +34,18 @@
           wl_copy = "${pkgs.wl-clipboard}/bin/wl-copy";
           impala = "${pkgs.impala}/bin/impala";
         in ''
-          terminal = '${alacritty}'
+          terminal = '${ghostty}'
           fileManager = '${pcmanfm}'
           launcher = '${rofi} -show drun'
           menu = '${wlr_which_key}'
-          bluetoothManager = '${alacritty} -e ${bluetui}'
-          volumeMixer = '${alacritty} -e ${pulsemixer}'
+          bluetoothManager = '${ghostty} -e ${bluetui}'
+          volumeMixer = '${ghostty} -e ${pulsemixer}'
           calculator = '${qalculate_qt}'
           colorPicker = '${hyprpicker} --autocopy --format=hex --quiet'
           screenshot_region = '${grim} -g "$(${slurp})" - | ${wl_copy}'
           screenshot_region_edit = '${grim} -g "$(${slurp})" - | ${swappy} -f -'
           power_menu = '${wlr_which_key} -k "p"'
-          wifiManager = '${alacritty} -e ${impala}';
+          wifiManager = '${ghostty} -e ${impala}';
         '';
         "binds.lua" = { content = ./binds.lua; autoLoad = true; };
         "colors.lua" = ''
