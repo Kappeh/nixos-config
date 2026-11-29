@@ -3,6 +3,7 @@
     ./binfmt.nix
     ./lsp.nix
     ./qmk.nix
+    ./tack.nix
     ./via.nix
     ./vim.nix
   ];
@@ -27,6 +28,7 @@
     binfmt.enable = lib.mkDefault development.enable;
     lsp.enable = lib.mkDefault development.enable;
     qmk.enable = lib.mkDefault development.enable;
+    tack.enable = lib.mkDefault development.enable;
     via.enable = lib.mkDefault development.enable;
 
     nixvim.enable = lib.mkDefault development.enable;
