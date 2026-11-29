@@ -14,5 +14,7 @@
     ./shell/default.nix
     ./storage/default.nix
   ];
+
+  home.enableNixpkgsReleaseCheck = false;
 }
 

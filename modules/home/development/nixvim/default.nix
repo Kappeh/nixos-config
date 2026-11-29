@@ -19,6 +19,7 @@
     programs.nixvim = {
       enable = true;
       nixpkgs.source = inputs.nixpkgs;
+      version.enableNixpkgsReleaseCheck = false;
     };
 
     programs.zsh.shellAliases = {
