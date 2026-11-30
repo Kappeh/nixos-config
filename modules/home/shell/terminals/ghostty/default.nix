@@ -13,8 +13,8 @@
       settings = {
         font-size = 12;
 
-        window-padding-x = 20;
-        window-padding-y = 20;
+        window-padding-x = 10;
+        window-padding-y = 10;
 
         resize-overlay = "never";
         confirm-close-surface = false;
