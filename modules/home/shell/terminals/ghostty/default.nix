@@ -17,6 +17,7 @@
         window-padding-y = 20;
 
         resize-overlay = "never";
+        confirm-close-surface = false;
 
         keybind = [];
 
