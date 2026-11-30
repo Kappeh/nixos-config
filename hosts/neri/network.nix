@@ -16,14 +16,14 @@
         matchConfig.Name = "enp3s0";
         networkConfig = {
           DHCP = "no";
-          Address = "10.0.69.69/16";
-          Gateway = "10.0.0.1";
+          Address = "10.20.69.69/16";
+          Gateway = "10.20.0.1";
           DNS = "10.0.1.104";
         };
       };
     };
 
-    kappeh.networking.wireguard.wg0.enable = true;
+    # kappeh.networking.wireguard.wg0.enable = true;
   };
 }
 
