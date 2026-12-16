@@ -52,8 +52,8 @@
 
       # Status Line
       #
-      # Status line at the top of the screen
-      set -g status-position top
+      # Status line at the bottom of the screen
+      set -g status-position bottom
       #
       # Redraw the status line every second (default 15)
       set -g status-interval 1
@@ -63,15 +63,17 @@
       setw -g window-status-style "bg=#${base02},fg=#${base05}"
       setw -g window-status-current-style "bg=#${base0D},fg=#${base01}"
       setw -g window-status-activity-style "bg=#${base08},fg=#${base01}"
-      setw -g window-status-format " #I:#W "
-      setw -g window-status-current-format " #I:#W "
+      setw -g window-status-format " #I #W "
+      setw -g window-status-current-format " #I #W "
       setw -g window-status-separator ""
       #
       # Left: session name
-      set -g status-left "#[bg=#${base0D},fg=#${base01}] #S #[default]"
+      set -g status-left "#[bg=#${base0D},fg=#${base01}] #S | #H #[default]"
+      # Left: max length
+      set -g status-left-length 50
       #
       # Right: host name and time
-      set -g status-right "#[bg=#${base0D},fg=#${base01}] #H | %H:%M:%S #[default]"
+      set -g status-right "#[bg=#${base0D},fg=#${base01}] %Y-%m-%d %H:%M:%S #[default]"
       #
       # Justify window status using absolute center
       set -g status-justify absolute-centre
@@ -104,6 +106,20 @@
       bind -T copy-mode-vi v send-keys -X begin-selection
       bind -T copy-mode-vi C-v send-keys -X rectangle-toggle
       bind -T copy-mode-vi y send-keys -X copy-pipe-and-cancel
+
+      # TODO
+      # - Keybinds
+      #   - Full screen pane in window
+      #   - Move windows between sessions
+      #   - Move panes between windows
+      #   - Move panes around windows
+      #   - Switch window layout
+      #   - Rename windows
+      #   - Rename sessions
+      #   - Toggle show/hide status bar
+      # - Default to master & stack layout
+      # - Change hyprland keybind to enter tmux session when opening terminal
+      # - Figure out how to style the session and window view
     '';
   };
 }
