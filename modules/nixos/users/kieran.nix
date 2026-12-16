@@ -1,5 +1,6 @@
 { config, pkgs, ... }: {
   config = {
+    sops.secrets."users/kieran/hashedPassword".neededForUsers = true;
     users.users.kieran = {
       uid = 1000;
 
