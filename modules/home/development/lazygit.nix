@@ -13,7 +13,7 @@
           scrollOffBehavior = "margin";
           tabWidth = 4;
           sidePanelWidth = 0.33;
-          useHunkModeInStagingView = false;
+          useHunkModeInDiffView = false;
           timeFormat = "Monday 02/01/2006 15:04:05";
           shortTimeFormat = "15:04:05";
         };
