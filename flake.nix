@@ -1,6 +1,21 @@
 {
   description = "Nixos config flake";
 
+  nixConfig = {
+    substituters = [
+      # The official cache server (built in)
+      "https://cache.nixos.org"
+      # Nix community's cache server
+      "https://nix-community.cachix.org"
+    ];
+    trusted-public-keys = [
+      # The default public key of cache.nixos.org (built in)
+      "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+      # The public key of nix-community.cachix.org
+      "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+    ];
+  };
+
   inputs = {
     home-manager = {
       url = "github:nix-community/home-manager";
