@@ -11,7 +11,14 @@
 
     programs.nixcord = {
       enable = true;
-      discord.vencord.enable = true;
+
+      # Package maintainers forgot to set a default value
+      discord.equicord.enable = false;
+
+      discord.electron = {
+        enable = true;
+        clientMod = "vencord";
+      };
     };
   };
 }
