@@ -19,7 +19,7 @@
 
     packages = [
       # pkgs.steam
-      pkgs.millennium-steam
+      pkgs.steamWithMillennium
     ];
   };
 }
