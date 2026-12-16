@@ -25,10 +25,7 @@
       zram.enable = true;
     };
     media.enable = true;
-    networking = {
-      enable = true;
-      impala.enable = false;
-    };
+    networking.enable = true;
     security.enable = true;
     services.enable = true;
     shell = {

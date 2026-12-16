@@ -2,11 +2,30 @@
   config = {
     networking = {
       hostName = "neri";
-      useDHCP = false;
 
       # Enable wake-on-lan
       interfaces.enp3s0.wakeOnLan.enable = true;
       firewall.allowedUDPPorts = [ 9 ];
+
+      # Use `iwd`'s internal DHCP client instead
+      useDHCP = false;
+
+      wireless.iwd = {
+        enable = true;
+        settings = {
+          General = {
+            EnableNetworkConfiguration = true;
+            AddressRandomization = "network";
+            AddressRandomizationRange = "full";
+          };
+          Network = {
+            EnableIPv6 = true;
+            RoutePriorityOffset = 300;
+            # Use systemd-resolved as DNS resolver
+            NameResolvingService = "systemd";
+          };
+        };
+      };
     };
 
     systemd.network = {
