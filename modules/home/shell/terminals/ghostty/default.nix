@@ -18,6 +18,10 @@
 
         resize-overlay = "never";
         confirm-close-surface = false;
+        copy-on-select = false;
+        selection-clear-on-copy = false;
+        selection-clear-on-typing = false;
+        app-notifications = false;
 
         keybind = [];
 
