@@ -1,8 +1,13 @@
-{
+{ config, ... }: {
   config = {
     environment.persistence."/persist/system".directories = [
       "/var/lib/iwd"
     ];
+
+    sops.secrets.wg_home = {
+      format = "binary";
+      sopsFile = ./wg_home;
+    };
 
     networking = {
       hostName = "ciela";
@@ -25,6 +30,13 @@
             NameResolvingService = "systemd";
           };
         };
+      };
+
+      wg-quick.interfaces.wg_home = {
+        autostart = false;
+        type = "wireguard";
+        configFile = config.sops.secrets.wg_home.path;
+        dns = [ "10.0.1.104" ];
       };
     };
   };
