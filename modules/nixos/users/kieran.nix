@@ -82,6 +82,8 @@
           };
           desktop = {
             enable = desktop.enable;
+            animations.enable = desktop.animations.enable;
+            profile = desktop.profile;
             monitors = desktop.monitors;
             barOutput = desktop.barOutput;
             notificationOutput = desktop.notificationOutput;

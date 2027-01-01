@@ -16,6 +16,8 @@
     };
     desktop = {
       enable = true;
+      animations.enable = false;
+      profile = "compact";
       waybar.fixed_center = false;
     };
     development.enable = true;

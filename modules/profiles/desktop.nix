@@ -11,7 +11,10 @@
       discord.enable = false;
     };
     core.systemd_boot.enable = true;
-    desktop.enable = true;
+    desktop = {
+      enable = true;
+      animations.enable = true;
+    };
     development.enable = true;
     gaming.enable = true;
     hardware = {

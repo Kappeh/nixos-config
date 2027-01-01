@@ -7,7 +7,7 @@
   config =  lib.mkIf config.kappeh.desktop.enable {
     stylix.targets.hyprland.enable = false;
 
-    wayland.windowManager.hyprland = {
+    wayland.windowManager.hyprland ={
       enable = true;
 
       package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
@@ -16,7 +16,7 @@
       xwayland.enable = true;
       systemd.enable = true;
 
-      extraLuaFiles = {
+      extraLuaFiles = with config.kappeh; {
         "environment.lua" = { content = ./environment.lua; autoLoad = true; };
         "input.lua" = { content = ./input.lua; autoLoad = true; };
         "commands.lua" = let
@@ -68,9 +68,12 @@
         '';
         "general.lua" = { content = ./general.lua; autoLoad = true; };
         "gestures.lua" = { content = ./gestures.lua; autoLoad = true; };
-        "animations.lua" = { content = ./animations.lua; autoLoad = true; };
+        "animations.lua" = lib.mkIf config.kappeh.desktop.animations.enable { content = ./animations.lua; autoLoad = true; };
         "layers.lua" = { content = ./layers.lua; autoLoad = true; };
         "autostart.lua" = { content = ./autostart.lua; autoLoad = true; };
+        "no_animations.lua" = lib.mkIf (!config.kappeh.desktop.animations.enable) ''
+          hl.config({ animations = { enabled = false } })
+        '';
       };
     };
   };

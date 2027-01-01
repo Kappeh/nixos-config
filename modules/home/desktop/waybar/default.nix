@@ -1,8 +1,16 @@
 { config, lib, pkgs, ... }: {
-  options.kappeh.desktop.waybar.fixed_center = lib.mkOption {
-    description = "The center block will stay in the middle of the bar whenever possible.";
-    type = lib.types.bool;
-    default = true;
+  options.kappeh.desktop.waybar = {
+    fixed_center = lib.mkOption {
+      description = "The center block will stay in the middle of the bar whenever possible.";
+      type = lib.types.bool;
+      default = true;
+    };
+
+    extra_style = lib.mkOption {
+      description = "Extra style concatenated to the base style.";
+      type = lib.types.str;
+      default = "";
+    };
   };
 
   config = lib.mkIf config.kappeh.desktop.enable {
@@ -16,20 +24,6 @@
       systemd = {
         enable = true;
         targets = [ "hyprland-session.target" ];
-      };
-
-      style = pkgs.replaceVars ./style.css {
-        base00 = config.lib.stylix.colors.base00;
-        base01 = config.lib.stylix.colors.base01;
-        base03 = config.lib.stylix.colors.base03;
-        base05 = config.lib.stylix.colors.base05;
-        base08 = config.lib.stylix.colors.base08;
-        base09 = config.lib.stylix.colors.base09;
-        base0A = config.lib.stylix.colors.base0A;
-        base0B = config.lib.stylix.colors.base0B;
-        base0C = config.lib.stylix.colors.base0C;
-        base0D = config.lib.stylix.colors.base0D;
-        base0E = config.lib.stylix.colors.base0E;
       };
 
       settings.mainBar = {
@@ -212,6 +206,165 @@
           interval = 1;
         };
       };
+
+      style = let
+        base_style = with config.lib.stylix.colors; ''
+          * {
+              font-family: Lexend, "JetBrainsMono NFP", FontAwesome6Free, SymbolsNerdFont;
+              min-height: 0;
+              min-width: 0;
+              font-size: 14px;
+              font-weight: 600;
+          }
+
+          window#waybar {
+              background-color: #${base00};
+              border-bottom: 2px solid #${base0D};
+          }
+
+          #workspaces button {
+              padding: 5px 10px;
+              margin: 5px 2.5px 8px 2.5px;
+              background-color: #${base01};
+              /* border: 1px solid #${base03}; */
+              /* border-radius: 6px; */
+              border-radius: 0px;
+              border: 0px;
+              color: #${base03};
+
+              transition-property: color;
+              transition-duration: 0.0s;
+          }
+
+          #workspaces button:hover {
+              /* Remove default all hover effects */
+              /* https://github.com/Alexays/Waybar/issues/60 */
+              padding: 5px 10px;
+              box-shadow: none;
+              text-shadow: none;
+              background-color: #${base01};
+              /* border-bottom: 1px solid #${base03}; */
+              /* border: 1px solid #${base03}; */
+              border: 0px;
+              background: #${base01};
+              transition: none;
+          }
+
+          #workspaces button.active {
+              color: #${base05};
+
+              transition-property: color;
+              transition-duration: 0.0s;
+          }
+
+          #workspaces button.urgent {
+              color: #${base09};
+
+              transition-property: color;
+              transition-duration: 0.0s;
+          }
+
+          #custom-nixos-icon,
+          #cpu,
+          #temperature,
+          #memory,
+          #custom-tmpfs,
+          #disk,
+          #network,
+          #bluetooth,
+          #upower,
+          #wireplumber,
+          #backlight,
+          #battery,
+          #power-profiles-daemon,
+          #gamemode,
+          #clock {
+              padding: 5px 10px;
+              margin: 5px 2.5px 8px 2.5px;
+              background-color: #${base01};
+              /* border: 1px solid #${base03}; */
+              /* border-radius: 6px; */
+              border: 0px;
+              color: #${base05};
+              transition-property: color;
+              transition-duration: 0.5s;
+          }
+
+          #network.disabled,
+          #network.disconnected,
+          #bluetooth.disabled,
+          #bluetooth.off,
+          #wireplumber.muted {
+              color: #${base03};
+          }
+
+          #custom-nixos-icon {
+              color: #${base0C};
+              margin-left: 5px;
+          }
+
+          #cpu,
+          #temperature,
+          #memory,
+          #custom-tmpfs,
+          #disk {
+              min-width: 60px;
+          }
+
+          #network {
+              min-width: 200px;
+          }
+
+          #clock {
+              min-width: 240px;
+          }
+
+          #cpu,
+          #temperature {
+              color: #${base08};
+          }
+
+          #memory {
+              color: #${base09};
+          }
+
+          #custom-tmpfs,
+          #disk {
+              color: #${base0A};
+          }
+
+          #network {
+              color: #${base0B};
+          }
+
+          #bluetooth {
+              color: #${base0C};
+          }
+
+          #upower {
+              color: #${base0C};
+          }
+
+          #wireplumber,
+          #battery,
+          #backlight,
+          #power-profiles-daemon {
+              color: #${base0E};
+          }
+
+          #gamemode {
+              color: #${base05};
+          }
+
+          #clock {
+              color: #${base05};
+              margin-right: 5px;
+          }
+        '';
+        extra_style = config.kappeh.desktop.waybar.extra_style;
+      in (
+        lib.concatStringsSep "\n" [ base_style extra_style ]
+      );
     };
   };
 }

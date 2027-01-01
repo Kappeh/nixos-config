@@ -1,5 +1,7 @@
 { lib, ... }: {
   options.kappeh.desktop = {
+    animations.enable = lib.mkEnableOption "Enable desktop animations";
+
     monitors = lib.mkOption {
       description = "Monitor configuration for this device.";
 

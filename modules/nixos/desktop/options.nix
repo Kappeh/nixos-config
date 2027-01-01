@@ -2,6 +2,8 @@
   options.kappeh.desktop = {
     enable = lib.mkEnableOption "Enable desktop capability";
 
+    animations.enable = lib.mkEnableOption "Enable desktop animations";
+
     monitors = lib.mkOption {
       description = "Monitor configuration for this device.";
 
