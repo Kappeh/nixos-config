@@ -20,7 +20,10 @@
       HandlePowerKey = "suspend-then-hibernate";
     };
 
-    kappeh.hardware.framework.enable = true;
+    kappeh.hardware = {
+      fingerprint.enable = true;
+      framework.enable = true;
+    };
 
     # This option defines the first version of NixOS you have installed on this particular machine,
     # and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.

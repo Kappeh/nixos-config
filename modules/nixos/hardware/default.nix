@@ -2,6 +2,7 @@
   imports = [
     ./logiops/default.nix
     ./bluetooth.nix
+    ./fingerprint.nix
     ./firmware.nix
     ./intel.nix
     ./libinput.nix
