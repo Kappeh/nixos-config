@@ -35,9 +35,13 @@
       zswap.enable = true;
     };
     media = {
+      cava.enable = true;
       easyeffects.enable = true;
+      feh.enable = true;
       feishin.enable = true;
       gimp.enable = true;
+      krita.enable = true;
+      picard.enable = true;
       vlc.enable = true;
     };
     networking.enable = true;
