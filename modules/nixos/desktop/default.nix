@@ -1,8 +1,8 @@
 {
   imports = [
     ./dconf.nix
-    ./greetd.nix
     ./hyprland.nix
+    ./ly.nix
     ./options.nix
     ./profiles.nix
     ./udisks.nix
